@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0D1013" />
+<meta name="description" content="Carnet de salle — programme A/B, charges, repos et progression." />
+<title>Entraînement ZOP</title>
+
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+<style>
+  html { background: #0D1013; }
+  body { margin: 0; background: #0D1013; color: #ECEEF1;
+         font-family: Inter, system-ui, -apple-system, sans-serif; }
+  #boot { padding: 40px 18px; color: #8A95A3; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div id="root"><div id="boot">Chargement…</div></div>
+
+  <!-- Bibliothèques. Mises en cache par le service worker au premier chargement,
+       donc disponibles hors ligne ensuite. -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin></script>
+
+  <!-- Application -->
+  <script src="config.js"></script>
+  <script src="photos.js"></script>
+  <script src="sync.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function (e) {
+          console.warn("Service worker non enregistré", e);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
