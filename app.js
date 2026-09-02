@@ -1078,10 +1078,22 @@ const store = {
    --------------------------------------------------------------- */
 
 const DAY = 86400000;
+function programStart(log) {
+  const forced = ZopSync.readLocal("zop:startDate", null);
+  if (forced) return Date.parse(forced);
+  if (log && log.length) return new Date(log[0].date).getTime();
+  return Date.now();
+}
 function weekNumber(log) {
-  if (!log.length) return 1;
-  const first = new Date(log[0].date).getTime();
+  const first = programStart(log);
   return Math.max(1, Math.floor((Date.now() - first) / (7 * DAY)) + 1);
+}
+function shiftWeek(delta) {
+  const log = ZopSync.readLocal("zop:log", []) || [];
+  const first = programStart(log);
+  const next = new Date(first - delta * 7 * DAY);
+  ZopSync.writeLocal("zop:startDate", next.toISOString());
+  ZopSync.queuePush("zop:startDate");
 }
 const SETS_DEFAULT = 3;
 function setsForWeek(w, pref) {
@@ -1352,6 +1364,8 @@ function SyncCard() {
     };
     r.readAsText(f);
   };
+  const [wk, setWk] = useState(() => weekNumber(ZopSync.readLocal("zop:log", []) || []));
+  const bump = d => { shiftWeek(d); setWk(weekNumber(ZopSync.readLocal("zop:log", []) || [])); };
   const logout = async () => {
     if (window.ZOP_SB) await window.ZOP_SB.auth.signOut();
     window.location.reload();
@@ -1381,7 +1395,32 @@ function SyncCard() {
     style: {
       marginTop: 8
     }
-  }, "Tout est écrit d'abord sur cet appareil, puis envoyé au serveur dès qu'une connexion est disponible. L'export est un filet de sécurité supplémentaire : fais-en un avant tout changement de téléphone."), /*#__PURE__*/React.createElement("div", {
+  }, "Tout est écrit d'abord sur cet appareil, puis envoyé au serveur dès qu'une connexion est disponible. L'export est un filet de sécurité supplémentaire : fais-en un avant tout changement de téléphone."),
+  /*#__PURE__*/React.createElement("hr", { className: "rule" }),
+  /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: { justifyContent: "space-between", alignItems: "center" }
+  },
+    /*#__PURE__*/React.createElement("div", null,
+      /*#__PURE__*/React.createElement("div", { className: "eyebrow" }, "Semaine du programme"),
+      /*#__PURE__*/React.createElement("div", { className: "muted", style: { marginTop: 4 } },
+        "Corrige si le compte est décalé.")
+    ),
+    /*#__PURE__*/React.createElement("div", { className: "row", style: { gap: 8, alignItems: "center" } },
+      /*#__PURE__*/React.createElement("button", {
+        className: "btn-ghost", style: { padding: "8px 14px" }, onClick: () => bump(-1)
+      }, "−"),
+      /*#__PURE__*/React.createElement("span", {
+        className: "cond",
+        style: { fontSize: 26, fontWeight: 700, color: T.yellow, minWidth: 34, textAlign: "center" }
+      }, wk),
+      /*#__PURE__*/React.createElement("button", {
+        className: "btn-ghost", style: { padding: "8px 14px" }, onClick: () => bump(1)
+      }, "+")
+    )
+  ),
+  /*#__PURE__*/React.createElement("hr", { className: "rule" }),
+  /*#__PURE__*/React.createElement("div", {
     className: "row",
     style: {
       marginTop: 10,

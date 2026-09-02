@@ -5,7 +5,7 @@
    Change VERSION à chaque mise à jour des fichiers.
    ============================================================ */
 
-const VERSION = "zop-v1";
+const VERSION = "zop-v2";
 const CORE = [
   "./",
   "./index.html",

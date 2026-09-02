@@ -146,7 +146,7 @@ const ZopSync = (() => {
 
   function exportAll() {
     const out = {};
-    ["zop:log", "zop:photos", "zop:settings", "zop:current", META].forEach((k) => {
+    ["zop:log", "zop:photos", "zop:settings", "zop:current", "zop:startDate", META].forEach((k) => {
       const v = readLocal(k, null);
       if (v !== null) out[k] = v;
     });
