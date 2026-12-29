@@ -62,14 +62,14 @@ const illustrations=new Set(["push","trap","incl","rear","rdl","split","pal","ch
 
 function imageSource(id){
  const key={shoulderm:'epaulesMachine',preacher:'curl',singlepress:'presse'}[id]||Object.keys(legacy).find(k=>legacy[k]===id);
- return pictures.get(id)||window.ZOP_STILLS[id]||window.ZOP_PHOTOS[key]||(illustrations.has(id)?'img/'+id+'.webp':null)
+ return pictures.get(id)||window.ZOP_STILLS[id]||window.ZOP_PHOTOS[key]||(id==='cableCrunch'?'img/cableCrunch.png':illustrations.has(id)?'img/'+id+'.webp':null)
 }
 function photoNote(id){
  if(pictures.has(id))return 'Ta photo personnelle. Tu peux la remplacer ou la retirer.';
  if(window.ZOP_STILLS[id])return 'Image de la démo IA · '+(id==='calf'?'Vue des pieds uniquement.':'Artlist');
  if(id==='hip')return 'Repère sur machine dédiée. Pour la Smith, ajoute une photo de ton installation.';
  if(id==='singlepress')return 'Presse de référence. Vérifie que ton modèle convient au travail une jambe à la fois.';
- if(illustrations.has(id))return 'Illustration générée par IA.';
+ if(id==="cableCrunch"||illustrations.has(id))return 'Illustration générée par IA.';
  return imageSource(id)?'Visuel d’origine.':'Ajoute une photo du matériel de ta salle.'
 }
 function imageButton(id,mini=false){
